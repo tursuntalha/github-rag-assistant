@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Repository RAG Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <h1>Repository RAG</h1>
+          <p>Flask reposu uzerinde local RAG demo arayuzu.</p>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Indexed chunks</dt>
+            <dd>{{ chunk_count }}</dd>
+          </div>
+          <div>
+            <dt>Embedding</dt>
+            <dd>nomic-embed-text</dd>
+          </div>
+          <div>
+            <dt>LLM</dt>
+            <dd>qwen3:14b</dd>
+          </div>
+        </dl>
+
+        <section class="examples" aria-label="Ornek sorular">
+          <h2>Ornekler</h2>
+          <button type="button" data-question="register_blueprint fonksiyonu ne yapar?">register_blueprint</button>
+          <button type="button" data-question="Flask config sistemi nasil calisir?">Config sistemi</button>
+          <button type="button" data-question="Flask'in yerlesik ORM katmani SQL sorgularini nasil optimize ediyor?">Negatif stres</button>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <form id="ask-form" class="query-panel">
+          <label for="question">Soru</label>
+          <textarea id="question" name="question" rows="4" placeholder="Flask request context nedir?"></textarea>
+
+          <div class="controls">
+            <label>
+              Retrieval
+              <select id="retrieval" name="retrieval">
+                <option value="hybrid" selected>Hybrid</option>
+                <option value="dense">Dense</option>
+              </select>
+            </label>
+
+            <label>
+              Top-k
+              <input id="top-k" name="top_k" type="number" min="1" max="10" value="5" />
+            </label>
+
+            <label>
+              Chunk
+              <select id="chunk-type" name="chunk_type">
+                <option value="all" selected>All</option>
+                <option value="code">Code</option>
+                <option value="doc">Doc</option>
+              </select>
+            </label>
+
+            <label>
+              Repo
+              <input id="repo" name="repo" value="flask" />
+            </label>
+          </div>
+
+          <button class="primary" type="submit">Cevapla</button>
+        </form>
+
+        <section class="answer-panel" aria-live="polite">
+          <div class="panel-header">
+            <h2>Cevap</h2>
+            <span id="status">Hazir</span>
+          </div>
+          <div id="answer" class="answer empty">Bir soru girip Cevapla'ya basin.</div>
+        </section>
+
+        <section class="sources-panel">
+          <div class="panel-header">
+            <h2>Kaynaklar</h2>
+            <span id="source-count">0</span>
+          </div>
+          <div id="sources" class="sources"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

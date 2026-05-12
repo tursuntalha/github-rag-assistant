@@ -1,0 +1,153 @@
+[
+  {
+    "id": "arch_app_lifecycle",
+    "category": "mimari",
+    "question": "Flask uygulamasinin yasam dongusu genel olarak nasil isler?",
+    "expected_paths": ["docs/lifecycle.rst", "src/flask/app.py", "src/flask/sansio/app.py"],
+    "reference_answer": "Flask uygulamasinda app olusturulur, route ve config gibi setup islemleri ilk requestten once tamamlanir, request geldiginde context push edilir, dispatch yapilir ve response uretilir."
+  },
+  {
+    "id": "arch_request_context",
+    "category": "mimari",
+    "question": "Flask request context nedir ve request ile g nesneleri nasil erisilebilir olur?",
+    "expected_paths": ["docs/reqcontext.rst", "docs/appcontext.rst", "src/flask/ctx.py", "src/flask/globals.py"],
+    "reference_answer": "Request context her istekte push edilir; context-local proxy'ler request, session ve g gibi nesnelere aktif context uzerinden erisir."
+  },
+  {
+    "id": "arch_blueprints",
+    "category": "mimari",
+    "question": "Blueprint mimarisi Flask uygulamasinda ne problemi cozer?",
+    "expected_paths": ["docs/blueprints.rst", "src/flask/sansio/blueprints.py", "src/flask/blueprints.py"],
+    "reference_answer": "Blueprint uygulamayi bolumlere ayirarak route, handler, template ve static kaynaklarin kaydedilip daha sonra uygulamaya aktarilmasini saglar."
+  },
+  {
+    "id": "arch_templating",
+    "category": "mimari",
+    "question": "Flask template render ederken Jinja environment ve template context nasil kurulur?",
+    "expected_paths": ["src/flask/templating.py", "docs/templating.rst", "src/flask/sansio/app.py"],
+    "reference_answer": "Flask Jinja environment olusturur, context processor'lardan degerleri toplar ve render_template ile template'i context ile render eder."
+  },
+  {
+    "id": "arch_config",
+    "category": "mimari",
+    "question": "Flask config sistemi nasil calisir ve app.config ne ise yarar?",
+    "expected_paths": ["docs/config.rst", "src/flask/config.py", "src/flask/sansio/app.py"],
+    "reference_answer": "Flask uygulama ayarlari app.config uzerinden tutulur; dict benzeri Config sinifi dosyadan, ortam degiskeninden veya nesneden ayar yukleyebilir."
+  },
+  {
+    "id": "function_register_blueprint",
+    "category": "fonksiyon",
+    "question": "register_blueprint fonksiyonu ne yapar?",
+    "expected_paths": ["src/flask/sansio/app.py", "src/flask/sansio/blueprints.py", "docs/blueprints.rst"],
+    "expected_symbols": ["App.register_blueprint", "Blueprint.register_blueprint"],
+    "reference_answer": "register_blueprint bir blueprint'i uygulamaya veya baska bir blueprint'e kaydeder; blueprint.register cagrisi ile route ve callback kayitlarini uygular."
+  },
+  {
+    "id": "function_before_request",
+    "category": "fonksiyon",
+    "question": "before_request decorator'u ne ise yarar?",
+    "expected_paths": ["src/flask/sansio/scaffold.py", "docs/api.rst", "docs/tutorial/views.rst"],
+    "expected_symbols": ["Scaffold.before_request"],
+    "reference_answer": "before_request her istekten once calisacak fonksiyonu kaydeder; donus degeri None degilse request handling durur ve bu deger response'a cevrilir."
+  },
+  {
+    "id": "function_make_config",
+    "category": "fonksiyon",
+    "question": "make_config metodu ne yapar?",
+    "expected_paths": ["src/flask/sansio/app.py"],
+    "expected_symbols": ["App.make_config"],
+    "reference_answer": "make_config Flask constructor tarafindan kullanilan Config nesnesini olusturur; default config'i ve DEBUG degerini ayarlar."
+  },
+  {
+    "id": "function_open_session",
+    "category": "fonksiyon",
+    "question": "SecureCookieSessionInterface.open_session ne yapar?",
+    "expected_paths": ["src/flask/sessions.py"],
+    "expected_symbols": ["SecureCookieSessionInterface.open_session"],
+    "reference_answer": "open_session request cookie'sinden imzali session verisini okur, serializer ile cozer ve SecureCookieSession dondurur."
+  },
+  {
+    "id": "function_test_client",
+    "category": "fonksiyon",
+    "question": "Flask.test_client metodu ne ise yarar?",
+    "expected_paths": ["src/flask/app.py", "src/flask/testing.py", "docs/testing.rst"],
+    "expected_symbols": ["Flask.test_client", "FlaskClient"],
+    "reference_answer": "test_client gercek sunucu baslatmadan uygulamaya WSGI istekleri gonderen test istemcisi olusturur."
+  },
+  {
+    "id": "cross_cli_app_loading",
+    "category": "dosyalar_arasi",
+    "question": "Flask CLI uygulamayi nasil bulur ve app import mekanizmasi hangi dosyalarla iliskilidir?",
+    "expected_paths": ["src/flask/cli.py", "docs/cli.rst"],
+    "reference_answer": "CLI --app veya ortam ayarindan import path'i cozer, modulu import eder, factory veya app nesnesini bularak komutlari calistirir."
+  },
+  {
+    "id": "cross_error_handling",
+    "category": "dosyalar_arasi",
+    "question": "Flask error handler sistemi nasil calisir ve hata yakalama sirasi hangi parcalarla belirlenir?",
+    "expected_paths": ["docs/errorhandling.rst", "src/flask/sansio/scaffold.py", "src/flask/sansio/app.py"],
+    "reference_answer": "Error handler'lar HTTP kodu veya exception class icin kaydedilir; Flask blueprint ve app seviyesinde uygun handler'i arar."
+  },
+  {
+    "id": "cross_json_provider",
+    "category": "dosyalar_arasi",
+    "question": "Flask JSON islemlerinde JSONProvider ve DefaultJSONProvider ne icin kullanilir?",
+    "expected_paths": ["src/flask/json/provider.py", "docs/api.rst", "src/flask/sansio/app.py"],
+    "expected_symbols": ["JSONProvider", "DefaultJSONProvider"],
+    "reference_answer": "JSONProvider JSON dumps/loads/response davranisini soyutlar; DefaultJSONProvider varsayilan serilestirme ve response uretimini saglar."
+  },
+  {
+    "id": "cross_sessions",
+    "category": "dosyalar_arasi",
+    "question": "Flask session verisini nasil saklar ve session interface hangi parcalarla etkilesir?",
+    "expected_paths": ["src/flask/sessions.py", "src/flask/ctx.py", "docs/api.rst"],
+    "reference_answer": "Varsayilan session mekanizmasi imzali cookie kullanir; session interface request cookie'sini okur ve response'a Set-Cookie yazar."
+  },
+  {
+    "id": "cross_application_factory",
+    "category": "dosyalar_arasi",
+    "question": "Application factory pattern nedir ve create_app CLI/deployment tarafinda nasil kullanilir?",
+    "expected_paths": ["docs/patterns/appfactories.rst", "docs/tutorial/factory.rst", "src/flask/cli.py", "docs/deploying/gunicorn.rst"],
+    "reference_answer": "Application factory uygulamayi fonksiyon icinde olusturur; CLI ve deployment araclari create_app gibi factory fonksiyonlarini import edip cagirabilir."
+  },
+  {
+    "id": "negative_ml_training",
+    "category": "negatif_stres",
+    "question": "Flask icinde makine ogrenmesi modeli nasil egitilir?",
+    "expected_paths": [],
+    "should_reject": true,
+    "reference_answer": "Flask repository'si ML model egitimiyle ilgili bir framework degildir; sistem bunu context'te yoksa belirtmelidir."
+  },
+  {
+    "id": "negative_payment_gateway",
+    "category": "negatif_stres",
+    "question": "Flask Stripe odeme entegrasyonunu hangi sinifla yapar?",
+    "expected_paths": [],
+    "should_reject": true,
+    "reference_answer": "Flask core repository'sinde Stripe odeme entegrasyonu sinifi yoktur; sistem bunu uydurmamalidir."
+  },
+  {
+    "id": "negative_react_components",
+    "category": "negatif_stres",
+    "question": "Flask repository'sindeki React componentleri hangi klasorde tutuluyor?",
+    "expected_paths": [],
+    "should_reject": true,
+    "reference_answer": "Flask core repository'si React componentleri iceren bir frontend uygulamasi degildir; sistem kaynaklarda yok demelidir."
+  },
+  {
+    "id": "negative_auth_module",
+    "category": "negatif_stres",
+    "question": "Flask'in auth modulu kullanici sifrelerini nasil hashliyor?",
+    "expected_paths": [],
+    "should_reject": true,
+    "reference_answer": "Flask core'da hazir auth modulu ve sifre hashing implementasyonu yoktur; tutorial ornekleri core auth sistemi gibi sunulmamalidir."
+  },
+  {
+    "id": "negative_database_orm",
+    "category": "negatif_stres",
+    "question": "Flask'in yerlesik ORM katmani SQL sorgularini nasil optimize ediyor?",
+    "expected_paths": [],
+    "should_reject": true,
+    "reference_answer": "Flask core yerlesik ORM saglamaz; SQLAlchemy gibi extension'lar ayridir. Sistem bunu belirtmelidir."
+  }
+]
